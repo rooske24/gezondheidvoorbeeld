@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GezondNL – Gezondheid simpel uitgelegd</title>
+  <meta name="description" content="Gratis website met tips over gezonde voeding, bewegen, slaap en mentale gezondheid." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121a2b; --text:#e7eefc; --muted:#a9b7d6;
+      --accent:#5eead4; --accent2:#60a5fa; --line:#22304d;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,var(--bg),#070b14); color:var(--text);}
+    a{color:inherit}
+    .wrap{max-width:980px;margin:0 auto;padding:20px}
+    header{padding:28px 0 10px}
+    .top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 10px 30px rgba(96,165,250,.25)}
+    h1{font-size:28px;margin:0}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{padding:10px 12px;border:1px solid var(--line); border-radius:999px;text-decoration:none;color:var(--muted)}
+    nav a:hover{border-color:var(--accent); color:var(--text)}
+    .hero{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(18,26,43,.75); display:grid; gap:12px}
+    .hero h2{margin:0;font-size:22px}
+    .hero p{margin:0;color:var(--muted);line-height:1.5}
+    .pillrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .pill{padding:8px 10px;border-radius:999px;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35);color:var(--text);font-size:14px}
+    .grid{margin-top:18px;display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .card{grid-column:span 6; padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(18,26,43,.7)}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.5}
+    .card button,.card a.btn{
+      margin-top:12px; display:inline-block; border:0; cursor:pointer;
+      padding:10px 12px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#07101f;font-weight:700;text-decoration:none
+    }
+    .card button:hover,.card a.btn:hover{filter:brightness(1.05)}
+    section{scroll-margin-top:90px}
+    .bigcard{grid-column:span 12}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .box{padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);line-height:1.5}
+    footer{margin-top:26px;padding:18px 0;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+    input,textarea,select{
+      width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);
+      background:#0a1020;color:var(--text)
+    }
+    label{display:block;margin:10px 0 6px;color:var(--muted);font-size:14px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .small{font-size:12px;color:var(--muted)}
+    @media (max-width:720px){
+      .card{grid-column:span 12}
+      .two,.row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>GezondNL</h1>
+            <div class="small">Gratis tips over gezondheid (voeding • bewegen • slaap • mentaal)</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#voeding">Voeding</a>
+          <a href="#bewegen">Bewegen</a>
+          <a href="#slaap">Slaap</a>
+          <a href="#mentaal">Mentaal</a>
+          <a href="#checklist">Checklist</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <h2>Gezondheid, simpel uitgelegd</h2>
+        <p>
+          Op deze site vind je korte, duidelijke tips. Niet perfect, wél haalbaar.
+          Kies 1 ding om deze week te proberen.
+        </p>
+        <div class="pillrow">
+          <span class="pill">Drink water</span>
+          <span class="pill">Beweeg 30 min</span>
+          <span class="pill">Slaap 8–10 uur (tieners)</span>
+          <span class="pill">Praat erover</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section id="voeding" class="card">
+        <h3>🍎 Gezonde voeding</h3>
+        <p>
+          Probeer bij elke maaltijd iets uit: groente, fruit, volkoren, of eiwitten.
+          “Beter dan gisteren” is al winst.
+        </p>
+        <button onclick="showTip('voeding')">Geef mij een tip</button>
+      </section>
+
+      <section id="bewegen" class="card">
+        <h3>🏃 Bewegen</h3>
+        <p>
+          Je hoeft niet te sporten om te bewegen. Wandelen, fietsen, trap nemen:
+          alles telt.
+        </p>
+        <button onclick="showTip('bewegen')">Geef mij een tip</button>
+      </section>
+
+      <section id="slaap" class="card">
+        <h3>🌙 Slaap</h3>
+        <p>
+          Tieners hebben vaak <strong>8–10 uur</strong> slaap nodig. Een vast ritme helpt.
+          Leg je telefoon 30 minuten eerder weg.
+        </p>
+        <button onclick="showTip('slaap')">Geef mij een tip</button>
+      </section>
+
+      <section id="mentaal" class="card">
+        <h3>🧠 Mentale gezondheid</h3>
+        <p>
+          Stress hoort erbij, maar je hoeft het niet alleen te doen.
+          Praat met iemand die je vertrouwt.
+        </p>
+        <button onclick="showTip('mentaal')">Geef mij een tip</button>
+      </section>
+
+      <section id="checklist" class="card bigcard">
+        <h3>✅ Week-checklist</h3>
+        <p class="small">Vink aan wat je lukt. Je score is niet belangrijk—je gewoonte wel.</p>
+
+        <div class="two" style="margin-top:12px">
+          <div class="box">
+            <strong>Voeding</strong><br>
+            <label><input type="checkbox"> 1 stuk fruit</label>
+            <label><input type="checkbox"> Groente bij maaltijd</label>
+            <label><input type="checkbox"> Volkoren gekozen</label>
+          </div>
+          <div class="box">
+            <strong>Bewegen</strong><br>
+            <label><input type="checkbox"> 30 min bewogen</label>
+            <label><input type="checkbox"> Even naar buiten</label>
+            <label><input type="checkbox"> Rekken / stretchen</label>
+          </div>
+          <div class="box">
+            <strong>Slaap</strong><br>
+            <label><input type="checkbox"> Op tijd naar bed</label>
+            <label><input type="checkbox"> Telefoon eerder weg</label>
+            <label><input type="checkbox"> Vaste wektijd</label>
+          </div>
+          <div class="box">
+            <strong>Mentaal</strong><br>
+            <label><input type="checkbox"> Iets leuks gedaan</label>
+            <label><input type="checkbox"> Met iemand gepraat</label>
+            <label><input type="checkbox"> 5 min rustig ademhalen</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card bigcard" id="contact">
+        <h3>📩 Ideeën / feedback</h3>
+        <p class="small">
+          Deze mini-formulier werkt zonder server (het opent je mailapp). Gratis & simpel.
+        </p>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label for="naam">Naam</label>
+            <input id="naam" placeholder="Bijv. Sam" />
+          </div>
+          <div>
+            <label for="onderwerp">Onderwerp</label>
+            <input id="onderwerp" placeholder="Bijv. Nieuwe tip voor slaap" />
+          </div>
+        </div>
+        <label for="bericht">Bericht</label>
+        <textarea id="bericht" rows="4" placeholder="Schrijf je idee of vraag..."></textarea>
+
+        <a class="btn" href="#" onclick="sendMail(event)">Stuur mail</a>
+      </section>
+    </main>
+
+    <footer>
+      <div><strong>Let op:</strong> deze site is voor algemene info, geen medisch advies. Bij zorgen: huisarts of 113 (bij acute nood).</div>
+      <div class="small" style="margin-top:6px">© <span id="year"></span> GezondNL — gemaakt door een leerling 👍</div>
+    </footer>
+  </div>
+
+  <script>
+    const tips = {
+      voeding: [
+        "Maak je bord half-vol met groente (desnoods komkommer/tomaat).",
+        "Kies 1 keer per dag water in plaats van frisdrank.",
+        "Neem iets met eiwit: yoghurt, ei, kip, bonen of noten."
+      ],
+      bewegen: [
+        "Zet een timer: 10 minuten wandelen = al top.",
+        "Doe 20 squats of push-ups tegen de muur.",
+        "Pak de trap 2 keer extra vandaag."
+      ],
+      slaap: [
+        "Zet je wekker ook voor 'naar bed gaan'.",
+        "Leg je telefoon buiten je bed (opladen aan de andere kant).",
+        "Maak een mini-ritueel: tandenpoetsen, pyjama, 5 minuten rustig zitten."
+      ],
+      mentaal: [
+        "Schrijf 3 dingen op die vandaag oké gingen.",
+        "Praat met iemand: vriend(in), mentor, ouder, familie.",
+        "Adem 4 tellen in, 4 vast, 6 uit. 5 keer."
+      ]
+    };
+
+    function showTip(cat){
+      const arr = tips[cat] || ["Geen tips gevonden."];
+      const tip = arr[Math.floor(Math.random() * arr.length)];
+      alert(tip);
+    }
+
+    function sendMail(e){
+      e.preventDefault();
+      const naam = document.getElementById('naam').value || "anoniem";
+      const onderwerp = document.getElementById('onderwerp').value || "Feedback GezondNL";
+      const bericht = document.getElementById('bericht').value || "(geen bericht)";
+      const body = encodeURIComponent(`Naam: ${naam}\n\nBericht:\n${bericht}`);
+      const subject = encodeURIComponent(onderwerp);
+      // VUL HIER JE EIGEN EMAIL IN:
+      const to = "jij@example.com";
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
